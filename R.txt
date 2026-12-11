@@ -1,0 +1,7 @@
+Xampp로 DB설치가 되어있어야함.
+기존 파일들은 예전에 선생님이 주셨던 드라이브에 있을거임
+그거 DB에 넣기
+
+카페 게시판 공지사항 -> https://cafe.naver.com/f-e/cafes/28958780/articles/13897?boardtype=L&menuid=237&referrerAllArticles=false -> https://app.notion.com/p/design2010/10-Xampp-MySQL-DB-1f4ae2127f7180d5a525ed80321dcaf1 
+
+해당 파일 실행할때 bash나 cmd 두개 띄워서 한쪽은 백엔드, 하나는 프론트엔드 실행 (두개 다 실행)해야함

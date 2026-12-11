@@ -1,0 +1,81 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+*{margin: 0; padding: 0;}
+ol,ul,li{list-style: none;}
+body{
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+
+a{
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+a:hover{
+  text-decoration: underline;
+}
+button{border: none;}
+header{padding: 10px 0 0 0;}
+header h1{font-size: 24px; line-height: 30px; text-indent: 30px;}
+main{padding: 14px;}
+main h2{
+  color: #f00; line-height: 60px;
+}
+nav{background-color: #00f; line-height: 50px; padding-left: 10px;}
+
+nav ul{
+  display: flex;
+  width: 700px;
+  justify-content: space-around;
+}
+nav a{
+  color: #fff;
+}
+
+/* backend에서 가져온 데이터 출력 서식 */
+table{
+  width: 760px;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+table caption{display: none;}
+th{background-color: #222; color: #fff; font-weight: normal;}
+th,td{
+  border: 1px solid #ccc;
+  line-height: 60px; text-align: center;
+}
+.data_list th:first-child{width: 8%;}
+.data_list th:nth-child(2){width: 20%;}
+.data_list th:nth-child(3){width: 20%;}
+.data_list th:last-child{width: 22%;}
+
+/* 버튼 그룹서식 */
+.btn_group{
+  width: 760px;
+  padding: 10px 0;
+  text-align: right;
+}
+
+/* 버튼 개별 서식 */
+.btn{
+  border: none;
+  background-color: #fff;
+  padding: 4px 22px;
+  color: #fff;
+}
+.write_btn{background-color: #b36703;}
+.update_btn{background-color: rgb(10, 144, 253);}
+.del_btn{background-color:#ff4949;}
+
+/* 푸터 서식 */
+footer{background-color: #333;}
+footer address{
+  line-height: 40px;
+  text-align: center;
+  font-style: normal;
+  color: #fff;
+}

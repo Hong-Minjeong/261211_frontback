@@ -23,10 +23,23 @@ function Goods() {
     loadData();
   },[]);
 
+  // 삭제를 위한 함수
+  //매개변수로 g_code값을 받는다.
+  const deleteData=(g_code)=>{
+    if(window.confirm('정말 삭제하시겠습니까?')){
+      axios.delete(`http://localhost:9070/goods/${g_code}`)
+      .then(()=>{
+        alert('데이터가 성공적으로 삭제되었습니다.');
+        loadData(); //데이터 삭제가 이루어지면 목록을 다시 갱신
+      })
+      .catch( err=>console.log(err))
+    }
+  }
+
 
   return (
-    <main>
-      <h2>1. Goods DB 입력(C)), 출력(R), 수정(U), 삭제(D)</h2>
+    <section>
+      <h2>1. Goods DB 입력(C), 출력(R), 수정(U), 삭제(D)</h2>
       <p>MySQL DB에 있는 자료를 출력(SELECT)하고, 자료입력(INSERT), 삭제(DELETE), 수정(UPDATE) 실습하기 - C, R, U, D</p>
       <br></br>
 
@@ -56,13 +69,18 @@ function Goods() {
             <tr key={item.g_code}>
               <td>{item.g_code}</td>
               <td>{item.g_name}</td>
-              <td>{item.g_cost}</td>
-              <td>수정/삭제</td>
+              <td>{Number(item.g_cost).toLocaleString()}</td>
+              
+                <td>
+                  <button className='btn update_btn'>수정</button>
+                  &nbsp;
+                  <button className='btn del_btn' onClick={()=>deleteData(item.g_code)}>삭제</button>
+                </td>
             </tr>
           ))}
         </tbody>
       </table>
-    </main>
+    </section>
   )
 }
 

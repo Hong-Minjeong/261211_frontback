@@ -66,6 +66,7 @@ th,td{
   background-color: #fff;
   padding: 4px 22px;
   color: #fff;
+  cursor: pointer;
 }
 .write_btn{background-color: #b36703;}
 .update_btn{background-color: rgb(10, 144, 253);}

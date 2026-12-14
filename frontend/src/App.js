@@ -3,6 +3,9 @@ import './App.css';
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import Main from './components/Main.js'
 import Goods from './components/Goods.js'
+import Bookstore from './components/Bookstore.js'
+import Fruits from './components/Fruits.js'
+import Noodle from './components/Noodle.js'
 
 function App() {
   return (
@@ -14,13 +17,21 @@ function App() {
             <ul>
               <li><Link to='/'>Main</Link></li>
               <li><Link to='/goods'>Goods</Link></li>
+              <li><Link to='/bookstore'>Bookstore</Link></li>
+              <li><Link to='/fruits'>Fruits</Link></li>
+              <li><Link to='/noodle'>Noodle</Link></li>
             </ul>
           </nav>
         </header>
-        <Routes>
-          <Route path='/' element={<Main/>}></Route>
-          <Route path='/goods' element={<Goods/>}></Route>
-        </Routes>
+        <main>
+          <Routes>
+            <Route path='/' element={<Main />}></Route>
+            <Route path='/goods' element={<Goods />}></Route>
+            <Route path='/bookstore' element={<Bookstore />}></Route>
+            <Route path='/fruits' element={<Fruits />}></Route>
+            <Route path='/noodle' element={<Noodle />}></Route>
+          </Routes>
+        </main>
         <footer>
           <address>Copyright&copy;2026 React Frontend_Backend + MySQL allrights reserved.</address>
         </footer>

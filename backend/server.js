@@ -1,53 +1,81 @@
+const express = require('express'); //익스프레스 기본 라우팅
+const app = express(); //익스프레스 객체
+const port = 9070 ;; 
 
-// 기본 설정
-const express = require('express'); //기본 라우팅, 무조건 써줘야함
-const app = express(); //기본라우팅
-const port = 9070; //포트번호 설정
-
-// 다른 시스템간 통신을 임시 허용(교차출처공유)
-const cors = require('cors'); //특정출처주소에서 요청한 내용을 허용하기 위함
+// 다른 시스템간 통신을 임시 허용(교차출처공유 cors)
+const cors = require('cors'); //특정 출처 주소에서~
 app.use(cors());
 
-// mysql db 정보 설정하기
-const mysql = require('mysql'); //sql 변수
+// MYSQL DB 정보 설정
+const mysql = require('mysql');
 const connection = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: '',
-  database: 'green'
+  host :'localhost',
+  user:'root',
+  passwored:'',
+  database:'green'
 });
 
-// 만약 db접속시 에러가 나는 경우와 접속 성공시 메세지 띄우기
-connection.connect((err) => {
-  if (err) {
-    console.log("MySQL DB연결 실패: ", err);
+// /접속시 에러가 나는 경우와 설공시 메세지 띄우기
+connection.connect((error)=>{
+  if(error){
+    console.log("mysql 연결 실패 ", error);
     return;
   }
-  console.log("MySQL DB연결 성공");
+  console.log("mysql 연결 성공");
 });
 
-// npm run dev 명령어 실행시 콘솔모드에 내용 출력하기
-app.listen(port, () => {
-  console.log('Listning...');
+// npm run dev 실행시 콘솔모드에 내용 출력
+app.listen(port,()=>{
+  console.log("listening....")
 });
 
 // localhost:9070
-//방법1 app
-//GET - 조회하기 SELECT
-// app.get
-// app.get('/',(req,res)=>{
-//   // 특정 경로로 요청된 정보를 처리
-//   res.json('Excused from Backend!1231212');
-// })
+// 방법1. app.get
+// get조회하기 select ~
+app.get('/',(req,res)=>{
+  res.json('recudsed from backend')
+});
 
-// 방법2 주소창에 http://localhost:9070/goods
-//sql 쿼리문을 작성하여 데이터를 조회한 후 위 주소로 데이터 출력 확인
-app.get('/goods', (req, res) => {
-  connection.query("SELECT * FROM goods", (err, results) => {
-    if (err) {
-      console.log('쿼리문 오류: ', err);
-      res.status(500).json({ error: 'DB 쿼리 오류' });
+// 방법2. 주소창에 localhost:9070/goods
+app.get('/goods',(req,res)=>{
+  connection.query('SELECT * FROM goods', (err,results)=>{
+    if(err){
+      console.log('쿼리문오류 ', err);
+      res.status(500).json({err:'DB 쿼리 오류'});
       return;
+    }
+    // 성공이면
+    res.json(results);
+  });
+});
+
+app.get('/book_store', (req, res) => {
+  connection.query('SELECT * FROM book_store', (err, results) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ error: 'DB 조회 실패' });
+    }
+    res.json(results);
+  });
+});
+
+
+app.get('/fruits', (req, res) => {
+  connection.query('SELECT * FROM fruits', (err, results) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ error: 'DB 조회 실패' });
+    }
+    res.json(results);
+  });
+});
+
+
+app.get('/noodle', (req, res) => {
+  connection.query('SELECT * FROM noodle', (err, results) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ error: 'DB 조회 실패' });
     }
     res.json(results);
   });
@@ -57,7 +85,72 @@ app.get('/goods', (req, res) => {
 // app.post
 
 //DELETE - 삭제하기 DELETE FROM
-// app.delete
+// goods 상품삭제하기
+app.delete('/goods/:g_code', (req, res) => {
+  // 받은 코드값을 저장
+  const g_code = req.params.g_code;
+
+  connection.query(
+    //? : 사용자가 입력한 코드값 
+    'DELETE FROM goods WHERE g_code = ?',
+    [g_code],
+    (err, result) => {
+      if (err) {
+        console.log('삭제오류 : ', err);
+        return res.status(500).json({ error: '상품 삭제 실패' });
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ error: '해당 데이터 없음' });
+      }
+      res.json({ success: true });
+    }
+  );
+});
+
+app.delete('/book_store/:CODE', (req, res) => {
+  // 받은 코드값을 저장
+  const CODE = req.params.CODE;
+  connection.query(
+    //? : 사용자가 입력한 코드값 
+    'DELETE FROM book_store WHERE CODE = ?',
+    [CODE],
+    (err) => {
+      if (err) {
+        console.log('삭제오류 : ', err);
+        return res.status(500).json({ error: '상품 삭제 실패' });
+      }
+      res.json({ success: true });
+    }
+  );
+});
+
+app.delete('/fruits/:num', (req,res)=>{
+  const {num} = req.params;
+  connection.query(
+    'DELETE FROM fruits WHERE num=?',[num],
+    (err)=>{
+      if(err){
+        console.log('삭제오류:', err);
+        return res.status(500).json({error:'상품 삭제 실패'});
+      }
+      res.json({success:true});
+    }
+  )
+})
+
+app.delete('/noodle/:num', (req,res)=>{
+  const {num} = req.params;
+  connection.query(
+    'DELETE FROM noodle WHERE num=?',[num],
+    (err)=>{
+      if(err){
+        console.log('삭제오류:', err);
+        return res.status(500).json({error:'상품 삭제 실패'});
+      }
+      res.json({success:true});
+    }
+  )
+})
 
 //PUT - 수정하기 UPDATE SET
 // app.put

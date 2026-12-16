@@ -72,7 +72,7 @@ function Goods() {
               <td>{Number(item.g_cost).toLocaleString()}</td>
               
                 <td>
-                  <button className='btn update_btn'>수정</button>
+                  <button className='btn update_btn' onClick={()=>navigate(`/goods/${item.g_code}`)}>수정</button>
                   &nbsp;
                   <button className='btn del_btn' onClick={()=>deleteData(item.g_code)}>삭제</button>
                 </td>
@@ -82,7 +82,7 @@ function Goods() {
       </table>
 
       <div>
-        <button onClick={()=>navigate(`/goodscreate`)}>상품등록</button>
+        <button onClick={()=>navigate(`/goodscreate`)} className='btn create'>상품등록</button>
       </div>
     </section>
   )

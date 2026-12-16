@@ -5,7 +5,8 @@ const port = 9070 ;
 // 다른 시스템간 통신을 임시 허용(교차출처공유 cors)
 const cors = require('cors'); //특정 출처 주소에서~
 app.use(cors());
-app.use(express.json());
+//req.body를 제대로 읽으려면 app.use(cors); 아래에 app.use(express.json());을 추가해야 작동함
+app.use(express.json());  
 
 // MYSQL DB 정보 설정
 const mysql = require('mysql');
@@ -50,6 +51,27 @@ app.get('/goods',(req,res)=>{
   });
 });
 
+app.get('/goods/:g_code',(req,res)=>{
+  const g_code = req.params.g_code;
+  connection.query(
+    'SELECT * FROM goods WHERE g_code = ?', [g_code], (err,result)=>{
+      if(err){
+        console.log('조회오류');
+        res.status(500).json({err:'상품조회 실패'});
+        return;
+      }
+
+      if(result.length==0){
+        res.status(400).json({error:'해당 자료가 존재하지 않습니다.'});
+        return;
+      }
+
+      // 자료 존재시
+      res.json(result[0]);
+    }
+  )
+})
+
 app.get('/book_store', (req, res) => {
   connection.query('SELECT * FROM book_store', (err, results) => {
     if (err) {
@@ -85,12 +107,12 @@ app.get('/noodle', (req, res) => {
 //POST - 입력하기 INSERT INTO
 //goods 상품 등록하기
 app.post('/goods',(req,res)=>{
-  // 값을 받아올땐 body
+  // 값을 받아올땐 body, 
   const {g_code, g_name,g_cost}= req.body;
 
   // 유효성 검사
   if(!g_code||!g_name||g_cost === undefined || g_cost === ''){
-    return res.status(400).json({err:"필수 항목이 누락되었습니다. 다시 확인하세요."})
+    return res.status(400).json({err:"필수 항목이 누락되었습니다. 다시 확인하세요."});
   }
 
   connection.query(
@@ -100,11 +122,30 @@ app.post('/goods',(req,res)=>{
         console.log('DB 입력 실패 : ', err);
         return res.status(500).json({ error: '상품등록 실패' });
       }
-      res.json({ success: true, insertId:result.indertId });
+      res.json({ success: true, insertId:result.insertId });
     }
-
   )
 })
+
+app.post('/book_store',(req,res)=>{
+  const {NAME,AREA1,AREA2,AREA3,BOOK_CNT,OWNER_NM,TEL_NUM} = req.body;
+
+  if(!NAME||!AREA1||!AREA2||!AREA3||!BOOK_CNT||!OWNER_NM||!TEL_NUM){
+    return res.status(400).json({err:"필수 항목이 누락되었습니다. 다시 확인하세요."});
+  }
+
+  connection.query(
+    'INSERT INTO book_store (NAME,AREA1,AREA2,AREA3,BOOK_CNT,OWNER_NM,TEL_NUM) VALUES (?,?,?,?,?,?,?)',[NAME,AREA1,AREA2,AREA3,BOOK_CNT,OWNER_NM,TEL_NUM], (err,result) =>{
+      if(err){
+        console.log("DB 입력 실패: ", err);
+        res.status(500).json({error: '상품등록 실패' });
+        return;
+      }
+      res.json({success:true, insertId:result.insertId})
+    }
+  )
+})
+
 
 //DELETE - 삭제하기 DELETE FROM
 // goods 상품삭제하기
@@ -176,3 +217,24 @@ app.delete('/noodle/:num', (req,res)=>{
 
 //PUT - 수정하기 UPDATE SET
 // app.put
+app.put('/goods/:g_code',(req,res)=>{
+  //url 주소 뒤에 붙는 파라미터값으로 가져오고
+  const g_code = req.params.g_code;
+  const {g_name,g_cost} = req.body;
+
+    // 유효성 검사
+  if(!g_name||g_cost === undefined || g_cost === ''){
+    return res.status(400).json({err:"필수 항목이 누락되었습니다. 다시 확인하세요."})
+  }
+
+  connection.query(
+    'UPDATE goods SET g_name=?, g_cost=? WHERE g_code=?',[g_name,g_cost,g_code],(err,result)=>{
+      if(err){
+        console.log('수정 오류: ', err);
+        res.status(500).json({error:'상품수정 실패'});
+        return;
+      }
+      res.json({success:true});
+    }
+  )
+})

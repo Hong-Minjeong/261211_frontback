@@ -71,6 +71,8 @@ th,td{
 .write_btn{background-color: #b36703;}
 .update_btn{background-color: rgb(10, 144, 253);}
 .del_btn{background-color:#ff4949;}
+.create {background-color: green; border-radius: 5px; margin-top: 10px;}
+.update{background-color: rgb(128, 0, 73); border-radius: 5px; margin-top: 10px;}
 
 /* 푸터 서식 */
 footer{background-color: #333;}

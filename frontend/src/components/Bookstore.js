@@ -85,6 +85,11 @@ function Bookstore() {
 
           </tbody>
       </table>
+
+      
+      <div className='table_bottom'>
+        <button onClick={()=>navigate(`/bookstorecreate`)} className='btn create'>상품등록</button>
+      </div>
       </section>
   )
 }

@@ -3,6 +3,7 @@ import './App.css';
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import Main from './components/Main.js'
 import Goods from './components/Goods.js'
+import GoodsCreate from './components/GoodsCreate.js'
 import Bookstore from './components/Bookstore.js'
 import Fruits from './components/Fruits.js'
 import Noodle from './components/Noodle.js'
@@ -27,6 +28,7 @@ function App() {
           <Routes>
             <Route path='/' element={<Main />}></Route>
             <Route path='/goods' element={<Goods />}></Route>
+            <Route path='/goodscreate' element={<GoodsCreate />}></Route>
             <Route path='/bookstore' element={<Bookstore />}></Route>
             <Route path='/fruits' element={<Fruits />}></Route>
             <Route path='/noodle' element={<Noodle />}></Route>

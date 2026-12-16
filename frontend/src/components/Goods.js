@@ -1,4 +1,4 @@
-import React, {useState, useEffect, use} from 'react'
+import React, {useState, useEffect} from 'react'
 import axios from 'axios';
 import { useNavigate } from 'react-router';
 
@@ -80,6 +80,10 @@ function Goods() {
           ))}
         </tbody>
       </table>
+
+      <div>
+        <button onClick={()=>navigate(`/goodscreate`)}>상품등록</button>
+      </div>
     </section>
   )
 }

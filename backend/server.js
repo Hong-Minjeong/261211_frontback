@@ -1,17 +1,18 @@
 const express = require('express'); //익스프레스 기본 라우팅
 const app = express(); //익스프레스 객체
-const port = 9070 ;; 
+const port = 9070 ;
 
 // 다른 시스템간 통신을 임시 허용(교차출처공유 cors)
 const cors = require('cors'); //특정 출처 주소에서~
 app.use(cors());
+app.use(express.json());
 
 // MYSQL DB 정보 설정
 const mysql = require('mysql');
 const connection = mysql.createConnection({
   host :'localhost',
   user:'root',
-  passwored:'',
+  password:'',
   database:'green'
 });
 
@@ -82,7 +83,28 @@ app.get('/noodle', (req, res) => {
 });
 
 //POST - 입력하기 INSERT INTO
-// app.post
+//goods 상품 등록하기
+app.post('/goods',(req,res)=>{
+  // 값을 받아올땐 body
+  const {g_code, g_name,g_cost}= req.body;
+
+  // 유효성 검사
+  if(!g_code||!g_name||g_cost === undefined || g_cost === ''){
+    return res.status(400).json({err:"필수 항목이 누락되었습니다. 다시 확인하세요."})
+  }
+
+  connection.query(
+    'INSERT INTO goods (g_code,g_name,g_cost) VALUES (?,?,?)',[g_code,g_name,g_cost],
+    (err,result) =>{
+      if (err) {
+        console.log('DB 입력 실패 : ', err);
+        return res.status(500).json({ error: '상품등록 실패' });
+      }
+      res.json({ success: true, insertId:result.indertId });
+    }
+
+  )
+})
 
 //DELETE - 삭제하기 DELETE FROM
 // goods 상품삭제하기

@@ -35,7 +35,7 @@ function BookstoreCreate() {
         alert('상품 등록이 완료되었습니다.');
         navigate('/bookstore'); //다시 상품 목록 페이지로 이동
       })
-      .catch((err)=>{console.log(err)});
+      .catch((err) => { console.log(err) });
   }
 
   return (
@@ -77,6 +77,7 @@ function BookstoreCreate() {
               <option value="서귀포">서귀포</option>
               <option value="수영">수영</option>
               <option value="경기">경기</option>
+              <option value="동해">동해</option>
             </select>
           </div>
           <div>
@@ -90,6 +91,9 @@ function BookstoreCreate() {
               <option value="명동">명동</option>
               <option value="익선">익선</option>
               <option value="삼청">삼청</option>
+              <option value="경화">경화</option>
+              <option value="분당">분당</option>
+              <option value="심곡">심곡</option>
             </select>
           </div>
           <div>

@@ -9,7 +9,11 @@ import Bookstore from './components/Bookstore.js'
 import BookCreate from './components/BookstoreCreate.js'
 import BookUpdate from './components/BookstoreUpdate.js'
 import Fruits from './components/Fruits.js'
+import FruitsCreate from './components/FruitsCreate.js'
+import FruitsUpdate from './components/FruitsUpdate.js'
 import Noodle from './components/Noodle.js'
+import NoodleCreate from './components/NoodleCreate.js'
+import NoodleUpdate from './components/NoodleUpdate.js'
 
 function App() {
   return (
@@ -35,9 +39,13 @@ function App() {
             <Route path='/goods/:g_code' element={<GoodsUpdate />}></Route>
             <Route path='/bookstore' element={<Bookstore />}></Route>
             <Route path='/bookstorecreate' element={<BookCreate />}></Route>
-            <Route path='/bookstore/:NUM' element={<BookUpdate />}></Route>
+            <Route path='/bookstore/:CODE' element={<BookUpdate />}></Route>
             <Route path='/fruits' element={<Fruits />}></Route>
+            <Route path='/fruitscreate' element={<FruitsCreate />}></Route>
+            <Route path='/fruits/:num' element={<FruitsUpdate />}></Route>
             <Route path='/noodle' element={<Noodle />}></Route>
+            <Route path='/noodlecreate' element={<NoodleCreate />}></Route>
+            <Route path='/noodle/:num' element={<NoodleUpdate />}></Route>
           </Routes>
         </main>
         <footer>

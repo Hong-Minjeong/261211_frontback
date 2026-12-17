@@ -76,7 +76,7 @@ function Bookstore() {
                 <td>{item.OWNER_NM}</td>
                 <td>{item.TEL_NUM}</td>
                 <td>
-                  <button className='btn update_btn'>수정</button>
+                  <button className='btn update_btn' onClick={()=>navigate(`/bookstore/${item.CODE}`)}>수정</button>
                   &nbsp;
                   <button className='btn del_btn' onClick={()=>deleteData(item.CODE)}>삭제</button>
                 </td>

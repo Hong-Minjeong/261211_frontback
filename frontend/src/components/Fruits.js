@@ -72,7 +72,7 @@ function Fruits() {
               <td>{item.country}</td>
               <td>{item.reg_date}</td>
               <td>
-                <button className='btn update_btn'>수정</button>
+                <button className='btn update_btn' onClick={()=>navigate(`/fruits/${item.num}`)}>수정</button>
                 &nbsp;
                 <button className='btn del_btn' onClick={()=>deleteData(item.num)}>삭제</button>
               </td>
@@ -81,6 +81,10 @@ function Fruits() {
 
         </tbody>
       </table>
+
+      <div>
+        <button onClick={()=>navigate(`/fruitscreate`)} className='btn create'>상품등록</button>
+      </div>
 
     </section>
   )

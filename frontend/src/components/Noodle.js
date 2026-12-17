@@ -73,7 +73,7 @@ function Noodle() {
                 <td>{item.e_date}</td>
                 <td>{item.reg_date}</td>
                 <td>
-                  <button className='btn update_btn'>수정</button>
+                  <button className='btn update_btn' onClick={()=>navigation(`/noodle/${item.num}`)}>수정</button>
                   &nbsp;
                   <button className='btn del_btn' onClick={()=>deleteData(item.num)}>삭제</button>
                 </td>
@@ -82,6 +82,7 @@ function Noodle() {
 
           </tbody>
       </table>
+      <button className='btn create' onClick={()=>navigation('/noodlecreate')}>상품 등록</button>
     </section>
   )
 }

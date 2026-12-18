@@ -1,8 +1,27 @@
-import React from 'react'
+import React,{ useEffect, useState } from 'react'
+import { Navigate, Link, useNavigate } from 'react-router'
+import axios from 'axios'
 
 function Main() {
+  const username = localStorage.getItem('username');
+  const navigate = useNavigate();
+
+  const handleLogout=(e)=>{
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    navigate('/login');
+  }
+
   return (
     <main>
+      <p>
+        <strong>{username}</strong>님, 환영합니다.
+      </p>
+      <button type='button' onClick={handleLogout} className='btn logout_btn'>로그아웃</button>
+      <p>
+        <Link to='/login'>로그인페이지 이동하기</Link>
+      </p>
+
       <h2>첫페이지 - MAIN콤포넌트</h2>
       <p>MySQL DB에 있는 TABLE 자료들을 REACT에서 불러와 '입력/출력/수정/삭제' 기능을 실습하기</p>
       <dl>

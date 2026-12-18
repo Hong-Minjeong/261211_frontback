@@ -1,6 +1,10 @@
 const express = require('express'); //익스프레스 기본 라우팅
 const app = express(); //익스프레스 객체
 const port = 9070;
+const bycrypt = require('bcrypt'); //해쉬암호화
+const jwt = require('jsonwebtoken'); //인증시 토큰 생성을 위함
+const SECRET_KEY = 'test'; //JWT 서명시 사용할 비밀 키 초기값
+
 
 // 다른 시스템간 통신을 임시 허용(교차출처공유 cors)
 const cors = require('cors'); //특정 출처 주소에서~
@@ -240,6 +244,52 @@ app.post('/noodle', (req, res) => {
     }
   )
 })
+
+app.post('/register', async(req,res)=>{
+  const {username,password} = req.body;
+
+  const hash = await bycrypt.hash(password,10);
+
+  //db에 데이터입력을 위한 
+  connection.query(
+    'INSERT INTO users (username,password) VALUES(?,?)',[username,hash],(err,result)=>{
+      if(err){
+        if(err.code == "ER_DUP_ENTRY"){
+          return res.status(400).json({error: '이미 존재하는 아이디입니다.'});
+        }
+        return res.status(500).json({error:"회원가입 실패"});
+      }
+      res.json({success:true});
+    }
+  )
+})
+
+
+// 로그인 처리
+app.post('/login', (req,res)=>{
+  const {username,password} = req.body;
+  connection.query(
+    "SELECT * FROM users where username = ?",[username],async(err,result)=>{
+      if(err||result.length===0){
+        return res.status(401).json({error:'아이디 또는 비밀번호가 틀렸습니다.'});
+      }
+      const user= result[0];
+
+      // 사용자가 입력한 pw와 db에 있는 pw 비교
+      const isMatch = await bycrypt.compare(password,user.password);
+
+      if(!isMatch){
+        return res.status(401).json({error:'아이디 또는 비밀번호가 틀렸습니다.'});
+      }
+
+      // 위 과정에서 id와 pw가 일치하면 토큰 생성(1시간)
+      const token = jwt.sign({id:user.id, username:username},SECRET_KEY,{expiresIn:'1h'});
+
+      // 토큰발급
+      res.json({token});
+    })
+})
+
 
 //DELETE - 삭제하기 DELETE FROM
 // goods 상품삭제하기

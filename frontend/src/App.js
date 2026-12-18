@@ -14,6 +14,8 @@ import FruitsUpdate from './components/FruitsUpdate.js'
 import Noodle from './components/Noodle.js'
 import NoodleCreate from './components/NoodleCreate.js'
 import NoodleUpdate from './components/NoodleUpdate.js'
+import Login from './components/Login.js'
+import Join from './components/Join.js'
 
 function App() {
   return (
@@ -28,6 +30,7 @@ function App() {
               <li><Link to='/bookstore'>Bookstore</Link></li>
               <li><Link to='/fruits'>Fruits</Link></li>
               <li><Link to='/noodle'>Noodle</Link></li>
+              <li><Link to='/login'>로그인 회원가입</Link></li>
             </ul>
           </nav>
         </header>
@@ -46,6 +49,8 @@ function App() {
             <Route path='/noodle' element={<Noodle />}></Route>
             <Route path='/noodlecreate' element={<NoodleCreate />}></Route>
             <Route path='/noodle/:num' element={<NoodleUpdate />}></Route>
+            <Route path='/login' element={<Login />}></Route>
+            <Route path='/register' element={<Join />}></Route>
           </Routes>
         </main>
         <footer>
